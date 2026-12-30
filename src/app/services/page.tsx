@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, CheckCircle2, Layers, Factory, Tag, Truck } from "lucide-react";
 import { siteConfig } from "@/data/site";
+import { OrderReviewLinks } from "@/components/OrderReviewLinks";
 
 export const metadata: Metadata = {
   title: "OEM / ODM & Sweater Manufacturing Services",
@@ -143,6 +144,8 @@ export default function ServicesPage() {
           </div>
         </div>
       </section>
+
+      <OrderReviewLinks compact />
 
       <div className="flex flex-wrap items-center justify-between gap-6 border-t border-border-subtle pt-10">
         <div>

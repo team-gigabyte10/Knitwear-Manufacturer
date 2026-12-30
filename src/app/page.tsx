@@ -22,6 +22,7 @@ import { materials } from "@/data/materials";
 import { faqs } from "@/data/faq";
 import { ProductCard } from "@/components/ProductCard";
 import { FaqAccordion } from "@/components/FaqAccordion";
+import { OrderReviewLinks } from "@/components/OrderReviewLinks";
 
 export default function HomePage() {
   const featuredProducts = products.filter((p) => p.featured).slice(0, 4);
@@ -529,6 +530,9 @@ export default function HomePage() {
           </Link>
         </div>
       </section>
+
+      {/* Pre-Order Review Guides */}
+      <OrderReviewLinks />
 
       {/* Final RFQ Banner */}
       <section className="border-t border-border-subtle bg-surface">

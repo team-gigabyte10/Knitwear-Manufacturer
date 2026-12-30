@@ -9,6 +9,7 @@ import {
   certifications,
   workplaceHighlights,
 } from "@/data/site";
+import { OrderReviewLinks } from "@/components/OrderReviewLinks";
 
 export const metadata: Metadata = {
   title: "Factory, Machinery & Compliance",
@@ -239,6 +240,8 @@ export default function FactoryPage() {
           </div>
         </div>
       </section>
+
+      <OrderReviewLinks compact />
 
       <div className="flex flex-wrap items-center justify-between gap-4 border-t border-border-subtle pt-10">
         <p className="text-sm text-muted">
