@@ -1,30 +1,85 @@
 export const siteConfig = {
-  name: "LOOMLINE",
-  legalName: "Loomline Knitwear Co., Ltd.",
-  tagline: "Factory-Direct OEM & ODM Knitwear Manufacturer",
+  name: "SOFTEX",
+  legalName: "Softex Sweater Industries (Pvt.) Ltd.",
+  tagline: "Fine-Gauge, Intarsia & Jacquard Sweater Manufacturer",
   description:
-    "Factory-direct OEM and ODM production for brands, importers, and wholesalers. Develop sweaters, cardigans, knit dresses, hats, and scarves from your sample or tech pack.",
-  url: "https://www.loomline-knitwear.example",
-  email: "sales@loomline-knitwear.example",
-  whatsapp: "+8801700000192",
-  whatsappDisplay: "+880 1700-000192",
-  phone: "+880 2-5555-0192",
-  address: "Plot 12, Konabari Industrial Area, Gazipur, Dhaka, Bangladesh",
+    "Established in 1994 in Dhaka EPZ, Bangladesh. Softex Sweater Industries (Pvt.) Ltd. specializes in fine-gauge, intarsia, and jacquard sweaters for leading global apparel brands.",
+  url: "https://www.softexsweater.com",
+  email: "rezwan@softexsweater.com",
+  contactPerson: "Mr. Md Rezwan Selim, Managing Director",
+  whatsapp: "", // Add official WhatsApp number (e.g. "+88017XXXXXXXX") to enable floating button
+  whatsappDisplay: "",
+  phone: "+880 2-58814816, 58814818",
+  fax: "+880 2-9895205",
+  address:
+    "Suit B&C, Level 6, Concord I-K Tower, Plot 2, Block CEN (A), North Avenue, Gulshan 2, Dhaka 1212, Bangladesh",
+  factoryAddress:
+    "Plot # 165-166, Dhaka EPZ (Extension Area), Ganakbari, Savar, Dhaka-1349, Bangladesh",
+  videoUrl: "https://www.youtube.com/embed/jVna6I9T1U4",
   businessHours: "Sat–Thu, 09:00–18:00 (BST / GMT+6)",
   stats: [
-    { value: "2012", label: "Established", detail: "14+ years in flat knitwear" },
-    { value: "400+", label: "Knitting Machines", detail: "Computerized 3G–18G fleet" },
-    { value: "5,000", label: "Pieces / Day", detail: "Average daily bulk capacity" },
-    { value: "300 pcs", label: "Standard MOQ", detail: "Per style, flexible yarn tiers" },
+    { value: "1994", label: "Established", detail: "Automated knitting since 2012" },
+    { value: "850+", label: "Staff & Workers", detail: "80+ supervisors & managers" },
+    { value: "255,000", label: "Pieces / Month", detail: "Total facility production capacity" },
+    { value: "AQL 1.5", label: "Quality Standard", detail: "Independent 20-person QA team" },
   ],
+  machineDistribution: [
+    {
+      gauge: "9G / 12G / 14G",
+      machines: 120,
+      type: "Jacquard & Intarsia",
+      monthlyCapacity: "70,000",
+    },
+    {
+      gauge: "5G / 7G",
+      machines: 72,
+      type: "Jacquard",
+      monthlyCapacity: "55,000",
+    },
+  ],
+  machineTotals: {
+    machines: 192,
+    monthlyCapacity: "125,000",
+  },
   leadTimes: {
-    sampleSweater: "3–5 days",
+    sampleSweater: "3–5 days (stock yarn)",
     sampleAccessory: "5–7 days",
-    bulkProduction: "25–40 days after PP approval",
+    bulkProduction: "Confirmed per style & gauge",
   },
   incoterms: ["FOB", "CIF", "EXW", "DDP"],
-  facilityArea: "3,000 m²",
-  gauges: ["3G", "5G", "7G", "9G", "12G", "14G", "16G", "18G"],
+  facilityArea: "Dhaka EPZ (Extension Area)",
+  gauges: ["5G", "7G", "9G", "12G", "14G"],
+  clients: [
+    "Peek & Cloppenburg",
+    "PROMOD",
+    "DISTRICENTRE",
+    "TAROCASH",
+    "TEX-EBO",
+    "OMNIBRAND",
+    "EUROPETEX",
+  ],
+  missionPillars: [
+    {
+      title: "Products",
+      text: "Continuously innovate, integrate, and respond to emerging industry trends—delivering sophisticated sweater manufacturing with an optimum price-performance ratio.",
+    },
+    {
+      title: "Finances",
+      text: "Passion and commitment to customers, partners, and technology enable profitable, sound growth and long-term value for customers, suppliers, and employees.",
+    },
+    {
+      title: "Social Commitment",
+      text: "Social compliance is at the heart of our ethics and corporate vision. We take active responsibility for our workers, their communities, and the Softex family.",
+    },
+  ],
+  factoryGallery: [
+    { src: "/images/factory/plant.jpg", caption: "Factory Plant — Dhaka EPZ (Extension Area), Savar" },
+    { src: "/images/factory/knitting.png", caption: "Computerized Knitting Section (Germany & China)" },
+    { src: "/images/factory/linking.png", caption: "Linking Section" },
+    { src: "/images/factory/washing.png", caption: "In-House Laundry & Washing Section" },
+    { src: "/images/factory/metal-detection.png", caption: "LOCK Needle & Metal Detection" },
+    { src: "/images/factory/trimming.jpg", caption: "Trimming & Finishing Section" },
+  ],
   social: {
     linkedin: "#",
     instagram: "#",
@@ -36,6 +91,7 @@ export const navLinks = [
   { href: "/services", label: "OEM / ODM" },
   { href: "/factory", label: "Factory" },
   { href: "/materials", label: "Materials" },
+  { href: "/team", label: "Team" },
   { href: "/faq", label: "FAQ" },
   { href: "/about", label: "About" },
 ];
@@ -43,80 +99,112 @@ export const navLinks = [
 export const productionStages = [
   {
     step: "01",
-    title: "Tech Pack & Sample Review",
+    title: "Buyer Spec & Sample Review",
     description:
-      "Send a tech pack, reference photo, sketch, or physical sample. Our merchandisers confirm yarn options, gauge, construction, target price, and MOQ.",
+      "Softex develops styles from buyer tech packs or inquiries, plus seasonal in-house yarn and style programs crafted by our sample technician team.",
   },
   {
     step: "02",
-    title: "Yarn Sourcing & Programming",
+    title: "Yarn Sourcing & Dyeing",
     description:
-      "We source approved wool, cashmere, cotton, or blend yarns and program computerized flat knitting patterns (3G–18G) for accurate sizing and stitch tension.",
+      "AZO- and formaldehyde-free dyed cotton yarns (20/2, 32/2, 40/2) and fancy yarns imported from Taiwan and China, with OEKO-TEX® options on request.",
   },
   {
     step: "03",
     title: "Computerized Flat Knitting",
     description:
-      "Over 400 automated flat knitting machines produce front, back, sleeve, and trim panels with consistent stitch density and minimal yarn waste.",
+      "High-tech German and Chinese computerized flat knitting machines covering 5G–14G specializing in fine-gauge, intarsia, and jacquard sweaters.",
   },
   {
     step: "04",
-    title: "Linking & Hand Finishing",
+    title: "Linking, Trims & Embroidery",
     description:
-      "Skilled technicians link garment panels seamlessly at the collar, armholes, and shoulders, followed by neat end-weaving and button or zip attachment.",
+      "Precision panel linking paired with hand and machine embroidery, appliqué, fancy badges, lock-stitch buttonholes, and custom zipper pullers.",
   },
   {
     step: "05",
-    title: "Washing, Pressing & QC",
+    title: "Washing, Safety & AQL 1.5 QC",
     description:
-      "Garments undergo controlled washing for hand-feel and shrinkage stability, steam pressing, needle detection, and light-box AQL inspection.",
+      "In-house laundry washing, SAFQ button pull testing (70N adult / 90N children), strict broken-needle logs, LOCK needle detection, and AQL 1.5 audits.",
   },
   {
     step: "06",
     title: "Private Label Packing & Export",
     description:
-      "Custom woven labels, care labels, hangtags, individual polybags, and marked export cartons prepared for FOB, CIF, EXW, or DDP shipment.",
+      "Finished garments are inspected, packed, and loaded onto trucks for reliable on-time export to Europe and global markets.",
   },
 ];
 
 export const qualityCheckpoints = [
   {
-    title: "Incoming Yarn Inspection",
-    detail: "Color-lot consistency, twist, count, pilling resistance, and moisture verification before knitting begins.",
+    title: "Independent 20-Person QA Team",
+    detail:
+      "Our Quality Assurance Department operates independently of factory production controls, acting as an unbiased auditor at every section.",
   },
   {
-    title: "In-Line Panel Checks",
-    detail: "Gauge tension, stitch flaws, drop-stitch screening, and critical measurement sampling during bulk knitting.",
+    title: "AQL 1.5 Audit Standard",
+    detail:
+      "Dedicated audit stations inspect quality from yarn arrival through knitting, linking, washing, finishing, and final truck loading.",
   },
   {
-    title: "Post-Wash Measurement Audit",
-    detail: "Full size-spec check after washing and steam finishing to guarantee tolerance stability across the entire run.",
+    title: "SAFQ Button Strength Testing",
+    detail:
+      "Button attachments are tested to 70 Newton (adult) and 90 Newton (children's) standards using lock-stitch machines for maximum safety.",
   },
   {
-    title: "Final AQL 2.5 / 4.0 Inspection",
-    detail: "Light-box visual review, seam pull testing, label verification, and needle-detector scanning prior to carton sealing.",
+    title: "Strict Needle Policy & Metal Detection",
+    detail:
+      "Daily logs account for every broken needle in production, and every finished garment passes through a LOCK needle detector before packing.",
   },
 ];
 
 export const certifications = [
   {
-    code: "OEKO-TEX®",
-    title: "Standard 100 Yarns",
-    note: "Available upon request through certified partner spinning mills (verify certificate scope per yarn lot).",
+    code: "GRS v4.0",
+    title: "Global Recycled Standard",
+    note: "Bureau Veritas Scope Certificate BVC-TE-00044702-GRS-2503-00000044-V1.0 · Men's, Women's & Children's apparel.",
   },
   {
-    code: "RWS",
-    title: "Responsible Wool",
-    note: "Traceable merino and lambswool yarn options supported for brands requiring animal-welfare documentation.",
+    code: "GOTS v7.0",
+    title: "Global Organic Textile Standard",
+    note: "Bureau Veritas Scope Certificate BVC-GOTS-BVBD0068-GOTS-2504-00000006-V1.0 · Knitting, manufacturing & washing.",
   },
   {
-    code: "GRS",
-    title: "Recycled Fibers",
-    note: "Recycled cashmere, recycled wool, and recycled polyester blends available with transaction certificates.",
+    code: "OCS v3.0",
+    title: "Organic Content Standard",
+    note: "Bureau Veritas Scope Certificate BVC-TE-00044702-OCS-2503-00000010-V1.0 · Men's & Women's apparel.",
   },
   {
-    code: "BSCI / SMETA",
-    title: "Social Compliance",
-    note: "Audit documentation and factory walkthrough details available to qualified wholesale buyers upon inquiry.",
+    code: "RCS v2.0",
+    title: "Recycled Claim Standard",
+    note: "Bureau Veritas Scope Certificate BVC-TE-00044702-RCS-2503-00000029-V1.0 · Men's, Women's & Children's apparel.",
+  },
+  {
+    code: "ACCORD",
+    title: "Fire & Building Safety Recognition",
+    note: "Accord Letter of Recognition for Softex Sweaters (#9329), confirming completion of fire, electrical & structural remediation.",
+  },
+];
+
+export const workplaceHighlights = [
+  {
+    title: "Building & Fire Safety",
+    detail:
+      "Clearly marked, outward-opening emergency exits kept clear at all times, displayed evacuation plans, fire extinguishers, and regular fire drills.",
+  },
+  {
+    title: "On-Site Medical Center",
+    detail:
+      "Full staff access to 3 on-duty medical doctors, a well-stocked medical dispensary, and professionally trained First Aid emergency teams.",
+  },
+  {
+    title: "Zero-Tolerance Child Labor Policy",
+    detail:
+      "Strict compliance with UN Convention on the Rights of the Child (Article 32.1) and ILO Convention No. 138, plus major global buyer codes.",
+  },
+  {
+    title: "Continuous In-House Training",
+    detail:
+      "Ongoing training by specialists on fire safety, skill enhancement, social accountability, health, hygiene, and compliance standards.",
   },
 ];

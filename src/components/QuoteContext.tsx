@@ -22,7 +22,7 @@ interface QuoteContextValue {
   hasItem: (slug: string) => boolean;
 }
 
-const STORAGE_KEY = "loomline_quote_list_v1";
+const STORAGE_KEY = "softex_quote_list_v1";
 
 const QuoteContext = createContext<QuoteContextValue | undefined>(undefined);
 

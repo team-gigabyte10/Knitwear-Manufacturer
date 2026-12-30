@@ -7,74 +7,74 @@ export interface FaqItem {
 export const faqs: FaqItem[] = [
   {
     category: "Orders & MOQ",
-    question: "What is your standard Minimum Order Quantity (MOQ)?",
+    question: "Where is Softex Sweater Industries located?",
     answer:
-      "Our standard MOQ for custom OEM/ODM production is 300 pieces per style. For select pure cashmere styles or stock-yarn programs, we can sometimes support lower trial quantities starting at 200 pieces—share your target breakdown in the RFQ form so our team can confirm.",
+      "Our Head Office is located at Concord I-K Tower, Gulshan 2, Dhaka 1212, Bangladesh. Our manufacturing plant is situated in Dhaka EPZ (Extension Area), Plot # 165-166, Ganakbari, Savar, Dhaka-1349, Bangladesh.",
   },
   {
     category: "Orders & MOQ",
-    question: "Do you sell ready-made wholesale stock, or are you build-to-order?",
+    question: "What is your monthly production capacity?",
     answer:
-      "We operate primarily as a factory-direct build-to-order manufacturer. Every style shown in our online catalog serves as a reference silhouette that we customize to your brand's yarn composition, color palette, sizing, labels, and packaging.",
+      "Softex's total facility capacity is approximately 255,000 pieces per month, including in-house laundry washing and finishing. Our computerized gauge-wise section covers 120 Jacquard & Intarsia machines (9/12/14G, 70,000 pcs/month) and 72 Jacquard machines (5/7G, 55,000 pcs/month).",
   },
   {
     category: "Orders & MOQ",
     question: "What should I include to get an accurate quotation?",
     answer:
-      "Please share reference photos or a tech pack, estimated quantity per style and color, preferred yarn composition (or target price point), size range (e.g., XS–XXL), custom label/packaging requirements, destination port or country, and your target delivery window.",
+      "Please share style codes or reference photos/tech packs, quantity breakdown per style, preferred yarn composition (e.g., 20/2, 32/2, 40/2 cotton or fancy blends), size range, colorways, trim/label needs, destination country, and target delivery date.",
   },
   {
     category: "Sampling & Design",
-    question: "How long does sample development take?",
+    question: "Can Softex develop samples from buyer specs or in-house yarn programs?",
     answer:
-      "Standard sweater and cardigan prototype samples take 3–5 days when using available stock yarn colors. Complex patterns, custom dyed yarns, or coordinated hat and scarf sets typically take 5–7 days.",
+      "Yes. Softex develops prototype samples directly from buyer inquiries, specs, and yarn requirements. Our dedicated sample technician team also develops seasonal styles and yarn qualities that buyers frequently adopt into their collections.",
   },
   {
     category: "Sampling & Design",
-    question: "Can I develop styles without a formal tech pack?",
+    question: "What trims and value-added embellishments do you offer?",
     answer:
-      "Yes. While tech packs speed up development, we regularly work from reference photos, hand sketches, garment measurements, or physical sample garments sent to our Gazipur, Dhaka facility. Our pattern team translates them into production specs for your approval.",
+      "We offer hand and machine embroidery, appliqué, fancy badges, fancy zipper pullers, custom labels, hangtags, and lock-stitch buttonhole attachments tailored to each brand's design.",
   },
   {
     category: "Sampling & Design",
-    question: "Are sample fees refundable?",
+    question: "What yarns and raw materials does Softex specialize in?",
     answer:
-      "Prototype samples carry a nominal development fee to cover yarn setup, machine programming, and express courier. Sample fees are credited back toward your bulk order once production meets the agreed MOQ.",
+      "Softex is principally a cotton sweater manufacturer working with dyed cotton yarns in 20/2, 32/2, and 40/2 counts, fancy yarns imported from Taiwan and China, and nylon, viscose, angora, and alpaca blends. All materials are AZO- and formaldehyde-free, with OEKO-TEX® yarns available on request.",
   },
   {
     category: "Production & Quality",
-    question: "What gauges and knit structures do your machines support?",
+    question: "How does Softex manage quality assurance?",
     answer:
-      "Our factory runs over 400 computerized flat knitting machines covering gauges from 3G (chunky) up to 18G (ultra-fine), supporting plain jersey, fisherman rib, Aran cables, jacquard, intarsia, pointelle, and Milano structures.",
+      "We maintain an independent 20-person Quality Assurance team operating separately from factory production controls. Every section has an audit station controlled to a strict AQL 1.5 standard from yarn arrival through final truck loading.",
   },
   {
     category: "Production & Quality",
-    question: "What is your bulk production lead time?",
+    question: "What product safety tests do you perform on garments?",
     answer:
-      "Bulk manufacturing typically takes 25–40 days after final pre-production (PP) sample approval, yarn confirmation, and deposit receipt. Peak autumn/winter windows (July–October) may require earlier booking.",
+      "Button attachments are tested using SAFQ pull-testing machines to 70 Newton (adult) and 90 Newton (children's). Every broken needle is logged daily under our strict Needle Policy, and every finished garment passes through a LOCK needle detector before packing.",
   },
   {
     category: "Production & Quality",
-    question: "How do you handle quality control?",
+    question: "Which certifications and compliance audits does Softex hold?",
     answer:
-      "We run four inspection gates: incoming yarn checks, in-line panel inspections during knitting, post-wash measurement audits, and final AQL 2.5/4.0 light-box inspection with needle detection prior to export packing.",
+      "Softex holds an ACCORD Letter of Recognition on Fire and Building Safety (#9329) and Bureau Veritas Scope Certificates for GRS v4.0, GOTS v7.0, OCS v3.0, and RCS v2.0. We also enforce a strict zero-tolerance child labor policy aligned with UN Convention Art. 32.1 and ILO Convention No. 138.",
+  },
+  {
+    category: "Shipping & Payment",
+    question: "Which export markets and brands does Softex supply?",
+    answer:
+      "Softex exports high-quality sweaters to leading European and international brands including Peek & Cloppenburg, PROMOD, DISTRICENTRE, TAROCASH, TEX-EBO, OMNIBRAND, and EUROPETEX.",
   },
   {
     category: "Shipping & Payment",
     question: "Which shipping terms (Incoterms) do you support?",
     answer:
-      "We support FOB, CIF, EXW, and DDP shipping terms via sea freight, air freight, or express courier depending on order volume, urgency, and destination country.",
+      "We support FOB, CIF, EXW, and DDP shipping terms confirmed per order based on volume, lead time, and destination country.",
   },
   {
     category: "Shipping & Payment",
-    question: "What are your standard payment terms?",
+    question: "How can we contact Softex management directly?",
     answer:
-      "Standard terms for new custom orders are 30% deposit upon order confirmation and 70% balance prior to shipment (or against copy of Bill of Lading for established accounts), confirmed clearly in your proforma invoice.",
-  },
-  {
-    category: "Shipping & Payment",
-    question: "Do you offer private-label branding and custom packaging?",
-    answer:
-      "Yes. We coordinate woven main labels, size tabs, care/composition labels, custom hangtags, embossed buttons, individual recycled polybags, barcode stickers, and marked export cartons.",
+      "You can reach Mr. Md Rezwan Selim (Managing Director) at rezwan@softexsweater.com or by telephone at +880 2-58814816 / 58814818 (Fax: +880 2-9895205), or submit an inquiry directly through our online RFQ form.",
   },
 ];

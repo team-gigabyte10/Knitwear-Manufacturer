@@ -14,7 +14,7 @@ export function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-border-subtle bg-background/95 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        <Link href="/" className="group inline-flex items-center" aria-label="LOOMLINE home">
+        <Link href="/" className="group inline-flex items-center" aria-label="SOFTEX home">
           <Logo variant="dark" />
         </Link>
 

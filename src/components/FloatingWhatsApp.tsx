@@ -3,8 +3,10 @@ import { MessageCircle } from "lucide-react";
 import { siteConfig } from "@/data/site";
 
 export function FloatingWhatsApp() {
+  if (!siteConfig.whatsapp) return null;
+
   const href = `https://wa.me/${siteConfig.whatsapp.replace(/[^0-9]/g, "")}?text=${encodeURIComponent(
-    "Hello, I would like to inquire about custom OEM/ODM knitwear production."
+    "Hello Softex, I would like to inquire about custom OEM/ODM sweater production."
   )}`;
 
   return (
