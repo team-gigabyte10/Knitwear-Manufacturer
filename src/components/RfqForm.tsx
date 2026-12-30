@@ -1,32 +1,72 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import { UploadCloud, X, CheckCircle2, Loader2, Send } from "lucide-react";
 import { useQuote } from "./QuoteContext";
 import { siteConfig } from "@/data/site";
 
+const MAX_FILE_BYTES = 10 * 1024 * 1024; // 10 MB per file
+
+const buyerTypes = [
+  "Brand / Private Label",
+  "Importer / Distributor",
+  "Wholesaler",
+  "Retailer / Boutique",
+  "Buying Agency",
+  "Startup / Emerging Brand",
+  "Other",
+];
+
+const purchaseTimings = [
+  "Urgent (within 1 month)",
+  "1–3 months",
+  "3–6 months",
+  "Next season (6+ months)",
+  "Just exploring / budgeting",
+];
+
 export function RfqForm() {
   const { items, removeItem, clearItems } = useQuote();
 
+  const [today, setToday] = useState("");
   const [form, setForm] = useState({
     fullName: "",
     company: "",
     email: "",
     whatsapp: "",
     serviceType: "OEM (Own Tech Pack)",
-    quantity: "300–500 pcs / style",
-    yarnPreference: "",
-    destination: "",
-    targetDelivery: "",
+    styleCodeOrProduct: "",
+    quantityByStyle: "",
+    buyerType: "",
+    purchaseTiming: "",
+    destinationCountry: "",
     incoterm: "FOB",
+    targetDelivery: "",
+    colors: "",
+    sizeBreakdown: "",
+    yarnPreference: "",
     message: "",
   });
 
   const [files, setFiles] = useState<File[]>([]);
+  const [fileError, setFileError] = useState<string | null>(null);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [fieldErrors, setFieldErrors] = useState<Record<string, string[]>>({});
   const [successRef, setSuccessRef] = useState<string | null>(null);
+
+  useEffect(() => {
+    setToday(new Date().toISOString().split("T")[0]);
+  }, []);
+
+  useEffect(() => {
+    if (items.length > 0 && !form.styleCodeOrProduct.trim()) {
+      setForm((prev) => ({
+        ...prev,
+        styleCodeOrProduct: items.map((i) => i.code).join(", "),
+      }));
+    }
+  }, [items, form.styleCodeOrProduct]);
 
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>
@@ -35,8 +75,15 @@ export function RfqForm() {
   };
 
   const handleFiles = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setFileError(null);
     if (!e.target.files) return;
     const incoming = Array.from(e.target.files);
+    const oversized = incoming.find((f) => f.size > MAX_FILE_BYTES);
+    if (oversized) {
+      setFileError(`"${oversized.name}" exceeds the 10 MB limit.`);
+      e.target.value = "";
+      return;
+    }
     setFiles((prev) => [...prev, ...incoming].slice(0, 5));
   };
 
@@ -98,7 +145,11 @@ export function RfqForm() {
           onClick={() => {
             setSuccessRef(null);
             setFiles([]);
-            setForm((prev) => ({ ...prev, message: "" }));
+            setForm((prev) => ({
+              ...prev,
+              quantityByStyle: "",
+              message: "",
+            }));
           }}
           className="mt-6 rounded-sm border border-border px-5 py-2.5 text-xs font-semibold uppercase tracking-wider text-foreground hover:border-foreground"
         >
@@ -150,7 +201,7 @@ export function RfqForm() {
       <div className="grid gap-5 sm:grid-cols-2">
         <div>
           <label htmlFor="fullName" className="block text-xs font-semibold uppercase tracking-wider text-foreground">
-            Full Name *
+            Full Name / Company *
           </label>
           <input
             id="fullName"
@@ -158,29 +209,11 @@ export function RfqForm() {
             required
             value={form.fullName}
             onChange={handleChange}
-            placeholder="Jane Doe"
+            placeholder="Name / company"
             className="mt-1.5 w-full rounded-sm border border-border bg-background px-3.5 py-2.5 text-sm text-foreground focus:border-foreground focus:outline-none"
           />
           {fieldErrors.fullName && (
             <p className="mt-1 text-xs text-red-700">{fieldErrors.fullName[0]}</p>
-          )}
-        </div>
-
-        <div>
-          <label htmlFor="company" className="block text-xs font-semibold uppercase tracking-wider text-foreground">
-            Brand / Company *
-          </label>
-          <input
-            id="company"
-            name="company"
-            required
-            value={form.company}
-            onChange={handleChange}
-            placeholder="North & Loom Apparel"
-            className="mt-1.5 w-full rounded-sm border border-border bg-background px-3.5 py-2.5 text-sm text-foreground focus:border-foreground focus:outline-none"
-          />
-          {fieldErrors.company && (
-            <p className="mt-1 text-xs text-red-700">{fieldErrors.company[0]}</p>
           )}
         </div>
 
@@ -195,7 +228,7 @@ export function RfqForm() {
             required
             value={form.email}
             onChange={handleChange}
-            placeholder="buying@yourbrand.com"
+            placeholder="you@company.com"
             className="mt-1.5 w-full rounded-sm border border-border bg-background px-3.5 py-2.5 text-sm text-foreground focus:border-foreground focus:outline-none"
           />
           {fieldErrors.email && (
@@ -212,7 +245,7 @@ export function RfqForm() {
             name="whatsapp"
             value={form.whatsapp}
             onChange={handleChange}
-            placeholder="+1 555 000 0000"
+            placeholder="+880 17XX-XXXXXX"
             className="mt-1.5 w-full rounded-sm border border-border bg-background px-3.5 py-2.5 text-sm text-foreground focus:border-foreground focus:outline-none"
           />
         </div>
@@ -235,39 +268,92 @@ export function RfqForm() {
         </div>
 
         <div>
-          <label htmlFor="quantity" className="block text-xs font-semibold uppercase tracking-wider text-foreground">
-            Estimated Quantity *
+          <label htmlFor="styleCodeOrProduct" className="block text-xs font-semibold uppercase tracking-wider text-foreground">
+            Style Code or Product
+          </label>
+          <input
+            id="styleCodeOrProduct"
+            name="styleCodeOrProduct"
+            value={form.styleCodeOrProduct}
+            onChange={handleChange}
+            placeholder="e.g. W01, W02 or custom sweater"
+            className="mt-1.5 w-full rounded-sm border border-border bg-background px-3.5 py-2.5 text-sm text-foreground focus:border-foreground focus:outline-none"
+          />
+        </div>
+
+        <div>
+          <label htmlFor="quantityByStyle" className="block text-xs font-semibold uppercase tracking-wider text-foreground">
+            Quantity by Style *
+          </label>
+          <input
+            id="quantityByStyle"
+            name="quantityByStyle"
+            required
+            value={form.quantityByStyle}
+            onChange={handleChange}
+            placeholder="e.g. W01: 300 pcs; W02: 300 pcs"
+            className="mt-1.5 w-full rounded-sm border border-border bg-background px-3.5 py-2.5 text-sm text-foreground focus:border-foreground focus:outline-none"
+          />
+          {fieldErrors.quantityByStyle && (
+            <p className="mt-1 text-xs text-red-700">{fieldErrors.quantityByStyle[0]}</p>
+          )}
+        </div>
+
+        <div>
+          <label htmlFor="buyerType" className="block text-xs font-semibold uppercase tracking-wider text-foreground">
+            Buyer Type
           </label>
           <select
-            id="quantity"
-            name="quantity"
-            value={form.quantity}
+            id="buyerType"
+            name="buyerType"
+            value={form.buyerType}
             onChange={handleChange}
             className="mt-1.5 w-full rounded-sm border border-border bg-background px-3.5 py-2.5 text-sm text-foreground focus:border-foreground focus:outline-none"
           >
-            <option value="200–300 pcs (Cashmere Trial)">200–300 pcs (Cashmere / Trial)</option>
-            <option value="300–500 pcs / style">300–500 pcs / style</option>
-            <option value="500–1,500 pcs / style">500–1,500 pcs / style</option>
-            <option value="1,500+ pcs / style">1,500+ pcs / style</option>
-            <option value="Multi-style seasonal program">Multi-style seasonal program</option>
+            <option value="">Select</option>
+            {buyerTypes.map((type) => (
+              <option key={type} value={type}>
+                {type}
+              </option>
+            ))}
           </select>
         </div>
 
         <div>
-          <label htmlFor="destination" className="block text-xs font-semibold uppercase tracking-wider text-foreground">
+          <label htmlFor="purchaseTiming" className="block text-xs font-semibold uppercase tracking-wider text-foreground">
+            Expected Purchase Timing
+          </label>
+          <select
+            id="purchaseTiming"
+            name="purchaseTiming"
+            value={form.purchaseTiming}
+            onChange={handleChange}
+            className="mt-1.5 w-full rounded-sm border border-border bg-background px-3.5 py-2.5 text-sm text-foreground focus:border-foreground focus:outline-none"
+          >
+            <option value="">Select</option>
+            {purchaseTimings.map((t) => (
+              <option key={t} value={t}>
+                {t}
+              </option>
+            ))}
+          </select>
+        </div>
+
+        <div>
+          <label htmlFor="destinationCountry" className="block text-xs font-semibold uppercase tracking-wider text-foreground">
             Destination Country / Port *
           </label>
           <input
-            id="destination"
-            name="destination"
+            id="destinationCountry"
+            name="destinationCountry"
             required
-            value={form.destination}
+            value={form.destinationCountry}
             onChange={handleChange}
-            placeholder="e.g., Los Angeles, USA / Hamburg, DE"
+            placeholder="e.g. Belgium / Chattogram FOB"
             className="mt-1.5 w-full rounded-sm border border-border bg-background px-3.5 py-2.5 text-sm text-foreground focus:border-foreground focus:outline-none"
           />
-          {fieldErrors.destination && (
-            <p className="mt-1 text-xs text-red-700">{fieldErrors.destination[0]}</p>
+          {fieldErrors.destinationCountry && (
+            <p className="mt-1 text-xs text-red-700">{fieldErrors.destinationCountry[0]}</p>
           )}
         </div>
 
@@ -292,17 +378,46 @@ export function RfqForm() {
           </div>
           <div>
             <label htmlFor="targetDelivery" className="block text-xs font-semibold uppercase tracking-wider text-foreground">
-              Target Delivery
+              Target Delivery Date
             </label>
             <input
               id="targetDelivery"
               name="targetDelivery"
+              type="date"
+              min={today || undefined}
               value={form.targetDelivery}
               onChange={handleChange}
-              placeholder="e.g., Sept 2027"
-              className="mt-1.5 w-full rounded-sm border border-border bg-background px-3 py-2.5 text-sm text-foreground focus:border-foreground focus:outline-none"
+              className="mt-1.5 w-full rounded-sm border border-border bg-background px-2.5 py-2.5 text-sm text-foreground focus:border-foreground focus:outline-none"
             />
           </div>
+        </div>
+
+        <div>
+          <label htmlFor="colors" className="block text-xs font-semibold uppercase tracking-wider text-foreground">
+            Colors / Pantone Shades
+          </label>
+          <input
+            id="colors"
+            name="colors"
+            value={form.colors}
+            onChange={handleChange}
+            placeholder="e.g. Cream, Charcoal, Camel"
+            className="mt-1.5 w-full rounded-sm border border-border bg-background px-3.5 py-2.5 text-sm text-foreground focus:border-foreground focus:outline-none"
+          />
+        </div>
+
+        <div>
+          <label htmlFor="sizeBreakdown" className="block text-xs font-semibold uppercase tracking-wider text-foreground">
+            Size Range / Breakdown
+          </label>
+          <input
+            id="sizeBreakdown"
+            name="sizeBreakdown"
+            value={form.sizeBreakdown}
+            onChange={handleChange}
+            placeholder="e.g. XS–XL (ratio 1:2:2:2:1)"
+            className="mt-1.5 w-full rounded-sm border border-border bg-background px-3.5 py-2.5 text-sm text-foreground focus:border-foreground focus:outline-none"
+          />
         </div>
       </div>
 
@@ -315,50 +430,48 @@ export function RfqForm() {
           name="yarnPreference"
           value={form.yarnPreference}
           onChange={handleChange}
-          placeholder="e.g., 100% merino wool 12G, or cashmere blend under $28 FOB"
+          placeholder="e.g. 100% merino wool 12G, or cashmere blend under $28 FOB"
           className="mt-1.5 w-full rounded-sm border border-border bg-background px-3.5 py-2.5 text-sm text-foreground focus:border-foreground focus:outline-none"
         />
       </div>
 
       <div>
         <label htmlFor="message" className="block text-xs font-semibold uppercase tracking-wider text-foreground">
-          Project Details &amp; Sizing Breakdown *
+          Other Requirements &amp; Project Details
         </label>
         <textarea
           id="message"
           name="message"
-          required
-          rows={5}
+          rows={4}
           value={form.message}
           onChange={handleChange}
-          placeholder="Share style details, colors, size run (XS–XXL), label/hangtag needs, or questions for our factory team..."
+          placeholder="Yarn composition, garment weight, labels, packaging or other requirements..."
           className="mt-1.5 w-full rounded-sm border border-border bg-background px-3.5 py-2.5 text-sm text-foreground focus:border-foreground focus:outline-none"
         />
-        {fieldErrors.message && (
-          <p className="mt-1 text-xs text-red-700">{fieldErrors.message[0]}</p>
-        )}
       </div>
 
       <div>
         <span className="block text-xs font-semibold uppercase tracking-wider text-foreground">
-          Tech Pack / Reference Images (Optional)
+          Tech Pack / Reference File (Optional · max 10 MB)
         </span>
         <label className="mt-1.5 flex cursor-pointer flex-col items-center justify-center rounded-sm border border-dashed border-border bg-surface px-4 py-6 text-center transition-colors hover:border-foreground">
           <UploadCloud className="h-6 w-6 text-accent" />
           <span className="mt-2 text-xs font-medium text-foreground">
-            Click to select files (PDF, Excel, JPG, PNG · max 5)
+            Click to select files (JPG, PNG, WebP, PDF, DOCX, XLS, XLSX · max 5)
           </span>
           <span className="mt-0.5 text-[11px] text-muted">
-            File names are attached to this inquiry; wire object storage in production.
+            Selected files are included when you submit this inquiry.
           </span>
           <input
             type="file"
             multiple
-            accept=".pdf,.xlsx,.xls,.csv,.jpg,.jpeg,.png,.webp"
+            accept=".jpg,.jpeg,.png,.webp,.pdf,.docx,.xls,.xlsx"
             onChange={handleFiles}
             className="sr-only"
           />
         </label>
+
+        {fileError && <p className="mt-1.5 text-xs text-red-700">{fileError}</p>}
 
         {files.length > 0 && (
           <ul className="mt-2.5 flex flex-wrap gap-2">
