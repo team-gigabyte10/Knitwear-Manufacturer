@@ -1,6 +1,6 @@
 import React from "react";
 import Link from "next/link";
-import { Mail, Phone, MapPin, MessageCircle } from "lucide-react";
+import { Mail, Phone, MapPin, Printer } from "lucide-react";
 import { navLinks, siteConfig } from "@/data/site";
 import { Logo } from "./Logo";
 
@@ -15,7 +15,7 @@ export function Footer() {
               {siteConfig.description}
             </p>
             <p className="text-xs text-background/55">
-              Incoterms: {siteConfig.incoterms.join(" · ")}
+              GRS · GOTS · OCS · RCS · ACCORD
             </p>
           </div>
 
@@ -47,45 +47,33 @@ export function Footer() {
 
           <div>
             <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-background/60">
-              Product Lines
+              Head Office &amp; Factory
             </h3>
-            <ul className="mt-4 space-y-2.5 text-sm text-background/80">
-              <li>
-                <Link href="/products?category=sweaters" className="hover:text-white">
-                  Men&apos;s &amp; Women&apos;s Sweaters
-                </Link>
+            <ul className="mt-4 space-y-3 text-xs leading-relaxed text-background/80">
+              <li className="flex items-start gap-2">
+                <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-accent" />
+                <span>
+                  <strong className="text-background">Head Office:</strong>{" "}
+                  {siteConfig.address}
+                </span>
               </li>
-              <li>
-                <Link href="/products?category=cardigans" className="hover:text-white">
-                  Custom Cardigans
-                </Link>
-              </li>
-              <li>
-                <Link href="/products?category=dresses" className="hover:text-white">
-                  Ribbed Knit Dresses
-                </Link>
-              </li>
-              <li>
-                <Link href="/products?category=accessories" className="hover:text-white">
-                  Hats, Beanies &amp; Scarves
-                </Link>
-              </li>
-              <li>
-                <Link href="/products?category=cashmere" className="hover:text-white">
-                  Cashmere Collection
-                </Link>
+              <li className="flex items-start gap-2">
+                <MapPin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-accent" />
+                <span>
+                  <strong className="text-background">Factory:</strong>{" "}
+                  {siteConfig.factoryAddress}
+                </span>
               </li>
             </ul>
           </div>
 
           <div>
             <h3 className="text-xs font-semibold uppercase tracking-[0.16em] text-background/60">
-              Factory Contact
+              Management Contact
             </h3>
-            <ul className="mt-4 space-y-3 text-sm text-background/80">
-              <li className="flex items-start gap-2.5">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
-                <span>{siteConfig.address}</span>
+            <ul className="mt-4 space-y-2.5 text-sm text-background/80">
+              <li className="text-xs font-medium text-background">
+                {siteConfig.contactPerson}
               </li>
               <li className="flex items-center gap-2.5">
                 <Mail className="h-4 w-4 shrink-0 text-accent" />
@@ -98,15 +86,8 @@ export function Footer() {
                 <span>{siteConfig.phone}</span>
               </li>
               <li className="flex items-center gap-2.5">
-                <MessageCircle className="h-4 w-4 shrink-0 text-accent" />
-                <a
-                  href={`https://wa.me/${siteConfig.whatsapp.replace(/[^0-9]/g, "")}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="hover:text-white"
-                >
-                  WhatsApp: {siteConfig.whatsappDisplay}
-                </a>
+                <Printer className="h-4 w-4 shrink-0 text-accent" />
+                <span>Fax: {siteConfig.fax}</span>
               </li>
             </ul>
           </div>

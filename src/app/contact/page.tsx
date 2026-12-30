@@ -1,13 +1,14 @@
 import React from "react";
 import type { Metadata } from "next";
-import { Mail, MessageCircle, MapPin, Clock, CheckCircle2 } from "lucide-react";
+import Link from "next/link";
+import { Mail, Phone, Printer, MapPin, Clock, User, CheckCircle2, ArrowRight } from "lucide-react";
 import { siteConfig } from "@/data/site";
 import { RfqForm } from "@/components/RfqForm";
 
 export const metadata: Metadata = {
   title: "Contact & Request a Quote (RFQ)",
   description:
-    "Request a factory-direct OEM/ODM knitwear quote. Share your tech pack, reference styles, quantities, and destination port for pricing within 1 business day.",
+    "Contact Softex Sweater Industries (Pvt.) Ltd. — Gulshan 2 Head Office and Dhaka EPZ Factory, Bangladesh. Request a quote for fine-gauge, intarsia, and jacquard sweaters.",
 };
 
 export default function ContactPage() {
@@ -18,12 +19,12 @@ export default function ContactPage() {
           Request a Quotation
         </p>
         <h1 className="mt-2 font-display text-3xl font-semibold tracking-tight text-foreground sm:text-5xl">
-          Contact Our Merchandising Team
+          Contact Softex Sweater Industries
         </h1>
         <p className="mt-3 text-base leading-relaxed text-muted">
-          Tell us about your upcoming knitwear styles, quantities, and target
-          delivery date. We reply within 1 business day with costing options and
-          a clear sampling schedule.
+          Tell us about your upcoming sweater styles, quantities, yarn
+          composition, and target delivery date. Our merchandising team responds
+          promptly with pricing and sampling lead times.
         </p>
       </header>
 
@@ -35,9 +36,16 @@ export default function ContactPage() {
         <aside className="space-y-6 lg:col-span-4">
           <div className="rounded-sm border border-border-subtle bg-surface p-6 space-y-5">
             <h2 className="font-display text-sm font-semibold uppercase tracking-[0.14em] text-foreground">
-              Direct Channels
+              Direct Contact
             </h2>
             <ul className="space-y-4 text-sm">
+              <li className="flex items-start gap-3">
+                <User className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
+                <div>
+                  <p className="text-xs uppercase tracking-wider text-muted">Key Contact</p>
+                  <p className="font-medium text-foreground">{siteConfig.contactPerson}</p>
+                </div>
+              </li>
               <li className="flex items-start gap-3">
                 <Mail className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
                 <div>
@@ -51,24 +59,31 @@ export default function ContactPage() {
                 </div>
               </li>
               <li className="flex items-start gap-3">
-                <MessageCircle className="mt-0.5 h-4 w-4 shrink-0 text-sage" />
+                <Phone className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
                 <div>
-                  <p className="text-xs uppercase tracking-wider text-muted">WhatsApp</p>
-                  <a
-                    href={`https://wa.me/${siteConfig.whatsapp.replace(/[^0-9]/g, "")}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="font-medium text-foreground hover:text-accent"
-                  >
-                    {siteConfig.whatsappDisplay}
-                  </a>
+                  <p className="text-xs uppercase tracking-wider text-muted">Telephone</p>
+                  <p className="font-medium text-foreground">{siteConfig.phone}</p>
+                </div>
+              </li>
+              <li className="flex items-start gap-3">
+                <Printer className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
+                <div>
+                  <p className="text-xs uppercase tracking-wider text-muted">Fax</p>
+                  <p className="text-foreground">{siteConfig.fax}</p>
                 </div>
               </li>
               <li className="flex items-start gap-3">
                 <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-accent" />
                 <div>
-                  <p className="text-xs uppercase tracking-wider text-muted">Factory Address</p>
+                  <p className="text-xs uppercase tracking-wider text-muted">Head Office</p>
                   <p className="text-foreground">{siteConfig.address}</p>
+                </div>
+              </li>
+              <li className="flex items-start gap-3">
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-sage" />
+                <div>
+                  <p className="text-xs uppercase tracking-wider text-muted">Factory Plant</p>
+                  <p className="text-foreground">{siteConfig.factoryAddress}</p>
                 </div>
               </li>
               <li className="flex items-start gap-3">
@@ -83,15 +98,31 @@ export default function ContactPage() {
 
           <div className="rounded-sm border border-border-subtle bg-surface-elevated p-6 space-y-3">
             <h2 className="font-display text-sm font-semibold uppercase tracking-[0.14em] text-foreground">
+              Need a Specific Department?
+            </h2>
+            <p className="text-xs leading-relaxed text-muted">
+              Message leadership, merchandising, sample development, AQL 1.5 QA &amp; compliance, production planning, or export directly.
+            </p>
+            <Link
+              href="/team"
+              className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-accent hover:text-foreground"
+            >
+              Contact Our Team
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+          </div>
+
+          <div className="rounded-sm border border-border-subtle bg-surface-elevated p-6 space-y-3">
+            <h2 className="font-display text-sm font-semibold uppercase tracking-[0.14em] text-foreground">
               Checklist for Faster Quotes
             </h2>
             <ul className="space-y-2 text-xs text-muted">
               {[
-                "Tech pack, sketch, or clear reference photos",
+                "Style code, tech pack, or clear reference photos",
                 "Quantity breakdown per style & color",
-                "Preferred fiber (or target FOB price)",
-                "Custom woven labels, hangtags, or packaging",
-                "Destination country / port & target delivery",
+                "Yarn count / blend (e.g., 20/2, 32/2, 40/2 cotton)",
+                "Embroidery, appliqué, badges, or zipper pullers",
+                "Destination country / port & target delivery date",
               ].map((item) => (
                 <li key={item} className="flex items-start gap-2">
                   <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-sage" />
