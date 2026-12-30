@@ -6,7 +6,7 @@ import { siteConfig } from "@/data/site";
 
 export const metadata: Metadata = {
   title: "About Us",
-  description: `Learn about ${siteConfig.legalName} — our Puyuan knitwear heritage, manufacturing philosophy, and long-term OEM/ODM partnerships.`,
+  description: `Learn about ${siteConfig.legalName} — our Bangladesh knitwear heritage, manufacturing philosophy, and long-term OEM/ODM partnerships.`,
 };
 
 export default function AboutPage() {

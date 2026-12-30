@@ -59,7 +59,7 @@ export const materials: MaterialInfo[] = [
   {
     id: "alpaca-mohair",
     name: "Alpaca & Mohair Blends",
-    origin: "Peru / South Africa (spun in China)",
+    origin: "Peru / South Africa (global partner mills)",
     micronOrSpec: "Brushed & looped fancy yarns",
     bestGauges: "3G, 5G, 7G",
     season: "Autumn / Winter",
@@ -74,7 +74,7 @@ export const materials: MaterialInfo[] = [
   {
     id: "cotton",
     name: "Combed & Organic Cotton",
-    origin: "Xinjiang / BCI & Organic Sources",
+    origin: "BCI & Certified Organic Cotton Sources",
     micronOrSpec: "2/28NM, 2/32NM, 2/40NM",
     bestGauges: "7G, 9G, 12G, 14G",
     season: "Spring / Summer & Year-Round",

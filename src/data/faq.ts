@@ -33,7 +33,7 @@ export const faqs: FaqItem[] = [
     category: "Sampling & Design",
     question: "Can I develop styles without a formal tech pack?",
     answer:
-      "Yes. While tech packs speed up development, we regularly work from reference photos, hand sketches, garment measurements, or physical sample garments sent to our Puyuan facility. Our pattern team translates them into production specs for your approval.",
+      "Yes. While tech packs speed up development, we regularly work from reference photos, hand sketches, garment measurements, or physical sample garments sent to our Gazipur, Dhaka facility. Our pattern team translates them into production specs for your approval.",
   },
   {
     category: "Sampling & Design",

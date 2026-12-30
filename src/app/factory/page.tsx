@@ -27,10 +27,11 @@ export default function FactoryPage() {
             Built for Consistent Bulk Quality
           </h1>
           <p className="text-base leading-relaxed text-muted">
-            Located in Puyuan—one of China&apos;s premier sweater and flat-knit
-            hubs—our {siteConfig.facilityArea} facility integrates knitting,
-            linking, washing, pressing, inspection, and packing under direct
-            production control.
+            Located in Gazipur—one of Bangladesh&apos;s premier export
+            knitwear hubs—our {siteConfig.facilityArea} facility integrates
+            knitting, linking, washing, pressing, inspection, and packing under
+            direct production control with streamlined access to Chattogram Port
+            and Dhaka Airport.
           </p>
         </div>
         <div className="lg:col-span-6">

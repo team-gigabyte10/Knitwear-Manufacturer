@@ -29,7 +29,7 @@ export default function HomePage() {
           <div className="lg:col-span-6 space-y-6">
             <div className="inline-flex items-center gap-2 rounded-sm border border-border bg-background/80 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-accent">
               <Factory className="h-3.5 w-3.5" />
-              Factory-Direct · Puyuan Knitwear Hub
+              Factory-Direct · Gazipur Knitwear Hub, Bangladesh
             </div>
             <h1 className="font-display text-4xl font-semibold leading-[1.1] tracking-tight text-foreground sm:text-5xl lg:text-[3.4rem]">
               Custom OEM &amp; ODM Knitwear Built for Your Brand
