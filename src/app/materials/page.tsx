@@ -43,8 +43,12 @@ export default function MaterialsPage() {
                 </h2>
               </div>
               <span
-                className="h-12 w-12 shrink-0 rounded-sm border border-border"
-                style={{ backgroundColor: mat.swatchColor }}
+                className="h-12 w-12 shrink-0 rounded-sm border border-border shadow-[inset_0_1px_2px_rgba(30,30,28,0.12)]"
+                style={{
+                  backgroundColor: mat.swatchColor,
+                  backgroundImage:
+                    "repeating-linear-gradient(135deg, rgba(255,255,255,0.22) 0px, rgba(255,255,255,0.22) 2px, transparent 2px, transparent 5px), repeating-linear-gradient(45deg, rgba(30,30,28,0.08) 0px, rgba(30,30,28,0.08) 2px, transparent 2px, transparent 5px)",
+                }}
                 aria-hidden="true"
               />
             </div>

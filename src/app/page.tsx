@@ -407,21 +407,27 @@ export default function HomePage() {
             {materials.map((mat) => (
               <div
                 key={mat.id}
-                className="flex items-start gap-4 rounded-sm border border-border-subtle bg-surface-elevated p-5"
+                className="flex h-full items-start gap-4 rounded-sm border border-border-subtle bg-surface-elevated p-5"
               >
                 <span
-                  className="mt-0.5 h-10 w-10 shrink-0 rounded-sm border border-border"
-                  style={{ backgroundColor: mat.swatchColor }}
+                  className="mt-0.5 h-11 w-11 shrink-0 rounded-sm border border-border shadow-[inset_0_1px_2px_rgba(30,30,28,0.12)]"
+                  style={{
+                    backgroundColor: mat.swatchColor,
+                    backgroundImage:
+                      "repeating-linear-gradient(135deg, rgba(255,255,255,0.22) 0px, rgba(255,255,255,0.22) 2px, transparent 2px, transparent 5px), repeating-linear-gradient(45deg, rgba(30,30,28,0.08) 0px, rgba(30,30,28,0.08) 2px, transparent 2px, transparent 5px)",
+                  }}
                   aria-hidden="true"
                 />
-                <div>
+                <div className="min-w-0 flex-1">
                   <h3 className="font-display text-sm font-semibold text-foreground">
                     {mat.name}
                   </h3>
-                  <p className="mt-0.5 text-[11px] font-medium uppercase tracking-wider text-accent">
-                    {mat.bestGauges} · {mat.season}
-                  </p>
-                  <p className="mt-1.5 text-xs leading-relaxed text-muted">
+                  <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 text-[11px] font-medium uppercase tracking-wider text-accent">
+                    <span className="whitespace-nowrap">{mat.bestGauges}</span>
+                    <span className="text-border" aria-hidden="true">·</span>
+                    <span className="whitespace-nowrap">{mat.season}</span>
+                  </div>
+                  <p className="mt-2 text-xs leading-relaxed text-muted">
                     {mat.idealFor}
                   </p>
                 </div>

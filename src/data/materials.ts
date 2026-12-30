@@ -17,7 +17,7 @@ export const materials: MaterialInfo[] = [
     origin: "Inner Mongolia",
     micronOrSpec: "15.2–16.0 μm · 2/26NM",
     bestGauges: "7G, 12G, 14G",
-    season: "Autumn / Winter",
+    season: "AW",
     characteristics: [
       "Ultra-soft hand feel & high warmth-to-weight ratio",
       "Available in 100% pure or wool/silk blends",
@@ -47,7 +47,7 @@ export const materials: MaterialInfo[] = [
     origin: "Global Partner Mills",
     micronOrSpec: "21–24 μm · 2/15NM, 2/18NM",
     bestGauges: "3G, 5G, 7G",
-    season: "Autumn / Winter",
+    season: "AW",
     characteristics: [
       "Classic lofty texture with crisp cable & rib relief",
       "Durable and warm at accessible wholesale price points",
@@ -62,7 +62,7 @@ export const materials: MaterialInfo[] = [
     origin: "Peru / South Africa (global partner mills)",
     micronOrSpec: "Brushed & looped fancy yarns",
     bestGauges: "3G, 5G, 7G",
-    season: "Autumn / Winter",
+    season: "AW",
     characteristics: [
       "Signature airy halo after controlled brushing",
       "Exceptional visual depth and lightweight warmth",
@@ -77,7 +77,7 @@ export const materials: MaterialInfo[] = [
     origin: "BCI & Certified Organic Cotton Sources",
     micronOrSpec: "2/28NM, 2/32NM, 2/40NM",
     bestGauges: "7G, 9G, 12G, 14G",
-    season: "Spring / Summer & Year-Round",
+    season: "SS / All-Season",
     characteristics: [
       "Cool, breathable, and hypoallergenic natural hand feel",
       "Sharp structure for Milano, waffle, and shaker stitches",
