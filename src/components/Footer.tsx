@@ -2,6 +2,7 @@ import React from "react";
 import Link from "next/link";
 import { Mail, Phone, MapPin, MessageCircle } from "lucide-react";
 import { navLinks, siteConfig } from "@/data/site";
+import { Logo } from "./Logo";
 
 export function Footer() {
   return (
@@ -9,19 +10,7 @@ export function Footer() {
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
         <div className="grid gap-10 md:grid-cols-2 lg:grid-cols-4">
           <div className="space-y-4">
-            <div className="flex items-center gap-2.5">
-              <span className="flex h-8 w-8 items-center justify-center rounded-sm bg-background text-foreground text-xs font-semibold tracking-wider">
-                LL
-              </span>
-              <div className="flex flex-col leading-none">
-                <span className="font-display text-base font-semibold tracking-[0.14em]">
-                  {siteConfig.name}
-                </span>
-                <span className="text-[10px] uppercase tracking-[0.16em] text-background/60">
-                  OEM · ODM Knitwear
-                </span>
-              </div>
-            </div>
+            <Logo variant="light" />
             <p className="text-sm leading-relaxed text-background/75">
               {siteConfig.description}
             </p>

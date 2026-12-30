@@ -3,8 +3,9 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { Menu, X, ClipboardList, ArrowRight } from "lucide-react";
-import { navLinks, siteConfig } from "@/data/site";
+import { navLinks } from "@/data/site";
 import { useQuote } from "./QuoteContext";
+import { Logo } from "./Logo";
 
 export function Header() {
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -13,18 +14,8 @@ export function Header() {
   return (
     <header className="sticky top-0 z-40 border-b border-border-subtle bg-background/95 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
-        <Link href="/" className="flex items-center gap-2.5 group">
-          <span className="flex h-8 w-8 items-center justify-center rounded-sm bg-foreground text-background text-xs font-semibold tracking-wider">
-            LL
-          </span>
-          <div className="flex flex-col leading-none">
-            <span className="font-display text-base font-semibold tracking-[0.14em] text-foreground">
-              {siteConfig.name}
-            </span>
-            <span className="text-[10px] uppercase tracking-[0.16em] text-muted">
-              OEM · ODM Knitwear
-            </span>
-          </div>
+        <Link href="/" className="group inline-flex items-center" aria-label="LOOMLINE home">
+          <Logo variant="dark" />
         </Link>
 
         <nav className="hidden items-center gap-7 lg:flex" aria-label="Primary navigation">

@@ -1,0 +1,10 @@
+<svg width="200" height="44" viewBox="0 0 200 44" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <g transform="translate(4,4)">
+    <rect width="36" height="36" rx="4" fill="#FAFAF8"/>
+    <path d="M11.5 9.5V23.5C11.5 25.1569 12.8431 26.5 14.5 26.5H24.5" stroke="#1E1E1C" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M17.5 11.5L21 19.5L24.5 11.5" stroke="#8C6A4A" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="21" cy="22" r="1.25" fill="#8C6A4A"/>
+  </g>
+  <text x="50" y="23" fill="#FAFAF8" font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="16" font-weight="600" letter-spacing="2.4">LOOMLINE</text>
+  <text x="50" y="34" fill="#D8D3C8" font-family="Inter, sans-serif" font-size="8.5" font-weight="500" letter-spacing="1.6">OEM · ODM KNITWEAR</text>
+</svg>
