@@ -9,8 +9,14 @@ import {
   Clock,
   Globe,
   Factory,
+  Award,
 } from "lucide-react";
-import { siteConfig, productionStages, qualityCheckpoints } from "@/data/site";
+import {
+  siteConfig,
+  productionStages,
+  qualityCheckpoints,
+  certifications,
+} from "@/data/site";
 import { categories, products } from "@/data/products";
 import { materials } from "@/data/materials";
 import { faqs } from "@/data/faq";
@@ -29,15 +35,16 @@ export default function HomePage() {
           <div className="lg:col-span-6 space-y-6">
             <div className="inline-flex items-center gap-2 rounded-sm border border-border bg-background/80 px-3 py-1 text-[11px] font-semibold uppercase tracking-[0.14em] text-accent">
               <Factory className="h-3.5 w-3.5" />
-              Factory-Direct · Gazipur Knitwear Hub, Bangladesh
+              Est. 1994 · Dhaka EPZ, Bangladesh
             </div>
-            <h1 className="font-display text-4xl font-semibold leading-[1.1] tracking-tight text-foreground sm:text-5xl lg:text-[3.4rem]">
-              Custom OEM &amp; ODM Knitwear Built for Your Brand
+            <h1 className="font-display text-4xl font-semibold leading-[1.1] tracking-tight text-foreground sm:text-5xl lg:text-[3.35rem]">
+              Fine-Gauge, Intarsia &amp; Jacquard Sweater Manufacturing
             </h1>
             <p className="max-w-xl text-base leading-relaxed text-muted sm:text-lg">
-              Direct production for apparel brands, importers, and wholesalers.
-              Develop sweaters, cardigans, knit dresses, hats, and scarves from
-              your sample or tech pack with fast 3–5 day prototyping.
+              {siteConfig.legalName} produces high-quality knitted sweaters for
+              leading global apparel brands—backed by 850+ staff, German &amp;
+              Chinese computerized machinery, and independent AQL 1.5 quality
+              assurance.
             </p>
 
             <div className="flex flex-wrap items-center gap-3 pt-2">
@@ -49,25 +56,25 @@ export default function HomePage() {
                 <ArrowRight className="h-4 w-4" />
               </Link>
               <Link
-                href="/products"
+                href="/factory"
                 className="inline-flex items-center gap-2 rounded-sm border border-foreground/25 bg-background px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.12em] text-foreground transition-colors hover:border-foreground"
               >
-                Browse Reference Styles
+                View Factory &amp; Certs
               </Link>
             </div>
 
             <div className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-3 text-xs text-muted">
               <span className="inline-flex items-center gap-1.5">
                 <Clock className="h-3.5 w-3.5 text-accent" />
-                Samples in {siteConfig.leadTimes.sampleSweater}
+                255,000 pcs/month capacity
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <Layers className="h-3.5 w-3.5 text-accent" />
-                Gauges {siteConfig.gauges[0]}–{siteConfig.gauges[siteConfig.gauges.length - 1]}
+                Gauges 5G–14G Jacquard &amp; Intarsia
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <Globe className="h-3.5 w-3.5 text-accent" />
-                {siteConfig.incoterms.join(" / ")} Shipping
+                Trusted European Exporter
               </span>
             </div>
           </div>
@@ -76,23 +83,23 @@ export default function HomePage() {
             <div className="relative overflow-hidden rounded-sm border border-border bg-background shadow-sm">
               <img
                 src="/images/hero-knitwear.jpg"
-                alt="Folded luxury wool and cashmere knitwear sweaters on warm stone surface"
+                alt="Softex fine-gauge, intarsia, and jacquard knitted sweaters"
                 className="aspect-[16/11] w-full object-cover"
               />
               <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-4 rounded-sm border border-white/20 bg-foreground/85 px-4 py-3 text-background backdrop-blur-sm">
                 <div>
                   <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-background/65">
-                    Build-To-Order Program
+                    Certified Sustainable Production
                   </p>
                   <p className="text-sm font-medium">
-                    Standard MOQ 300 pcs/style · Cashmere from 200 pcs
+                    GRS v4.0 · GOTS v7.0 · OCS v3.0 · RCS v2.0 · ACCORD
                   </p>
                 </div>
                 <Link
-                  href="/services"
+                  href="/factory#certifications"
                   className="shrink-0 text-xs font-medium underline underline-offset-4 hover:text-accent"
                 >
-                  Details
+                  Verify
                 </Link>
               </div>
             </div>
@@ -117,15 +124,34 @@ export default function HomePage() {
         </div>
       </section>
 
+      {/* Trusted Global Clients Strip */}
+      <section className="border-b border-border-subtle bg-surface/60">
+        <div className="mx-auto max-w-7xl px-4 py-10 sm:px-6 lg:px-8">
+          <p className="text-center text-[11px] font-semibold uppercase tracking-[0.2em] text-muted">
+            Trusted by Global Apparel Brands &amp; European Buyers
+          </p>
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-x-10 gap-y-4">
+            {siteConfig.clients.map((client) => (
+              <span
+                key={client}
+                className="font-display text-sm font-semibold tracking-[0.14em] text-foreground/75 sm:text-base"
+              >
+                {client}
+              </span>
+            ))}
+          </div>
+        </div>
+      </section>
+
       {/* Product Categories */}
       <section className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
         <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent">
-              Manufacturing Categories
+              Product Programs
             </p>
             <h2 className="mt-2 font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-              Reference Lines Built to Order
+              Knitwear Built to Buyer Specs
             </h2>
           </div>
           <Link
@@ -172,15 +198,15 @@ export default function HomePage() {
         <div className="mx-auto max-w-7xl px-4 py-20 sm:px-6 lg:px-8">
           <div className="max-w-2xl">
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent">
-              Development Models
+              Development &amp; Finishing
             </p>
             <h2 className="mt-2 font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-              OEM, ODM &amp; Private Label Services
+              Design, Manufacturing &amp; Trims
             </h2>
             <p className="mt-3 text-sm leading-relaxed text-muted sm:text-base">
-              Whether you bring complete graded tech packs or want to adapt our
-              proven reference silhouettes for your seasonal calendar, we manage
-              every step in-house.
+              With over 80 experienced supervisors and an in-house sample
+              technician team, Softex delivers hands-on production control from
+              initial yarn swatch to final export carton.
             </p>
           </div>
 
@@ -193,14 +219,14 @@ export default function HomePage() {
                 OEM Production
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-muted">
-                Exact execution from your tech pack, physical garment sample,
-                size chart, and specified yarn composition.
+                Exact sweater execution developed from buyer inquiries, specs,
+                tech packs, and yarn requirements.
               </p>
               <ul className="mt-5 space-y-2.5 text-sm text-foreground">
                 {[
-                  "Tech pack & measurement matching",
-                  "Custom Pantone yarn lab-dipping",
-                  "Fit, PP & shipment sample gates",
+                  "9/12/14G Jacquard & Intarsia (120 machines)",
+                  "5/7G Jacquard (72 machines)",
+                  "AZO- & formaldehyde-free yarns",
                 ].map((pt) => (
                   <li key={pt} className="flex items-start gap-2">
                     <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-sage" />
@@ -215,17 +241,17 @@ export default function HomePage() {
                 <Factory className="h-5 w-5" />
               </div>
               <h3 className="mt-5 font-display text-xl font-semibold text-foreground">
-                ODM Development
+                In-House Style &amp; Yarn Dev
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-muted">
-                Start faster by customizing our seasonal knitwear silhouettes to
-                hit your target market, gauge, and wholesale price point.
+                Our sample technician team continuously develops original
+                styles and yarn qualities buyers can adopt directly.
               </p>
               <ul className="mt-5 space-y-2.5 text-sm text-foreground">
                 {[
-                  "Adaptable sweaters, cardigans & sets",
-                  "Yarn & gauge optimization for cost",
-                  "Rapid 3–5 day prototype sampling",
+                  "Dyed cotton counts: 20/2, 32/2, 40/2",
+                  "Fancy yarns imported from Taiwan & China",
+                  "Nylon, viscose, angora & alpaca blends",
                 ].map((pt) => (
                   <li key={pt} className="flex items-start gap-2">
                     <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-sage" />
@@ -240,17 +266,17 @@ export default function HomePage() {
                 <Tag className="h-5 w-5" />
               </div>
               <h3 className="mt-5 font-display text-xl font-semibold text-foreground">
-                Private Label Finishing
+                Value-Added Trims
               </h3>
               <p className="mt-2 text-sm leading-relaxed text-muted">
-                Retail-ready trims, branding, and export packaging prepared
-                directly on our finishing floor.
+                Integrated trims and accessories that elevate finished retail
+                presentation right on our production line.
               </p>
               <ul className="mt-5 space-y-2.5 text-sm text-foreground">
                 {[
-                  "Woven main, size & care labels",
-                  "Custom buttons, embroidery & jacquard",
-                  "Hangtags, polybags & carton marks",
+                  "Hand & machine embroidery",
+                  "Custom appliqué & fancy badges",
+                  "Fancy zipper pullers & lock-stitch trims",
                 ].map((pt) => (
                   <li key={pt} className="flex items-start gap-2">
                     <CheckCircle2 className="mt-0.5 h-4 w-4 shrink-0 text-sage" />
@@ -280,7 +306,7 @@ export default function HomePage() {
             Production Workflow
           </p>
           <h2 className="mt-2 font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
-            From Tech Pack to Export Carton
+            From Buyer Inquiry to Export Shipment
           </h2>
         </div>
 
@@ -309,8 +335,8 @@ export default function HomePage() {
         <div className="mx-auto grid max-w-7xl items-center gap-12 px-4 py-20 sm:px-6 lg:grid-cols-12 lg:px-8">
           <div className="lg:col-span-6">
             <img
-              src="/images/factory-knitting.jpg"
-              alt="Computerized flat knitting machines running on clean factory floor"
+              src="/images/factory/knitting.png"
+              alt="Softex computerized flat knitting section in Dhaka EPZ"
               className="aspect-[16/10] w-full rounded-sm object-cover border border-background/15"
             />
           </div>
@@ -319,12 +345,13 @@ export default function HomePage() {
               Facility &amp; Quality Assurance
             </p>
             <h2 className="font-display text-3xl font-semibold tracking-tight sm:text-4xl">
-              {siteConfig.facilityArea} In-House Knitwear Facility
+              Dhaka EPZ Facility · AQL 1.5 Independent QA
             </h2>
             <p className="text-sm leading-relaxed text-background/75 sm:text-base">
-              Equipped with over 400 computerized flat knitting machines across
-              gauges 3G to 18G, with dedicated linking, washing, steam pressing,
-              and AQL inspection teams under one roof.
+              With 850 staff and workers, German and Chinese computerized flat
+              knitting machines, in-house washing, and an independent 20-person
+              Quality Assurance team, Softex ensures consistent quality from
+              yarn arrival to truck loading.
             </p>
 
             <div className="grid gap-4 sm:grid-cols-2">
@@ -348,9 +375,49 @@ export default function HomePage() {
               href="/factory"
               className="inline-flex items-center gap-2 rounded-sm bg-background px-5 py-3 text-xs font-semibold uppercase tracking-[0.12em] text-foreground transition-colors hover:bg-accent hover:text-white"
             >
-              Tour Our Factory Capabilities
+              Tour Our Factory &amp; Certificates
               <ArrowRight className="h-4 w-4" />
             </Link>
+          </div>
+        </div>
+      </section>
+
+      {/* Certifications Bar */}
+      <section className="border-b border-border-subtle bg-surface-elevated">
+        <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+          <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
+            <div>
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent">
+                Verified Compliance
+              </p>
+              <h2 className="mt-1 font-display text-2xl font-semibold text-foreground sm:text-3xl">
+                Certifications &amp; Safety Standards
+              </h2>
+            </div>
+            <Link
+              href="/factory#certifications"
+              className="inline-flex items-center gap-1.5 text-sm font-medium text-foreground underline underline-offset-4 hover:text-accent"
+            >
+              View scope certificates
+              <ArrowRight className="h-4 w-4" />
+            </Link>
+          </div>
+
+          <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+            {certifications.map((c) => (
+              <div
+                key={c.code}
+                className="rounded-sm border border-border-subtle bg-background p-4"
+              >
+                <div className="flex items-center gap-2">
+                  <Award className="h-4 w-4 shrink-0 text-sage" />
+                  <p className="font-display text-sm font-semibold text-foreground">
+                    {c.code}
+                  </p>
+                </div>
+                <p className="mt-1 text-xs font-medium text-accent">{c.title}</p>
+              </div>
+            ))}
           </div>
         </div>
       </section>
@@ -388,7 +455,7 @@ export default function HomePage() {
           <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-end">
             <div>
               <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent">
-                Yarns &amp; Fibers
+                Yarns &amp; Raw Materials
               </p>
               <h2 className="mt-2 font-display text-3xl font-semibold tracking-tight text-foreground sm:text-4xl">
                 Curated Yarn Sourcing Library
@@ -468,14 +535,14 @@ export default function HomePage() {
         <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 px-4 py-16 sm:px-6 lg:flex-row lg:items-center lg:px-8">
           <div className="max-w-xl">
             <p className="text-xs font-semibold uppercase tracking-[0.16em] text-accent">
-              Start Your Next Collection
+              Partner With Softex
             </p>
             <h2 className="mt-2 font-display text-3xl font-semibold tracking-tight text-foreground">
-              Send Your Tech Pack or Reference Photo
+              Send Your Inquiry or Tech Pack
             </h2>
             <p className="mt-2 text-sm leading-relaxed text-muted">
-              Receive a factory-direct quotation, yarn recommendations, and
-              sampling schedule within 1 business day.
+              Connect directly with our Dhaka management and merchandising team
+              for costing, yarn swatches, and production scheduling.
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-3">
@@ -490,7 +557,7 @@ export default function HomePage() {
               href={`mailto:${siteConfig.email}`}
               className="inline-flex items-center gap-2 rounded-sm border border-border bg-surface-elevated px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.12em] text-foreground transition-colors hover:border-foreground"
             >
-              Email Merchandising
+              Email {siteConfig.email}
             </a>
           </div>
         </div>
