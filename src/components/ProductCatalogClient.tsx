@@ -12,9 +12,12 @@ const genderOptions: ("All" | GenderTag)[] = ["All", "Women", "Men", "Unisex"];
 export function ProductCatalogClient() {
   const searchParams = useSearchParams();
   const initialCategory = (searchParams.get("category") as ProductCategorySlug | null) ?? "all";
+  const paramGender = searchParams.get("gender") as GenderTag | null;
+  const initialGender =
+    paramGender && genderOptions.includes(paramGender) ? paramGender : "All";
 
   const [category, setCategory] = useState<string>(initialCategory);
-  const [gender, setGender] = useState<string>("All");
+  const [gender, setGender] = useState<string>(initialGender);
   const [yarn, setYarn] = useState<string>("All");
   const [gauge, setGauge] = useState<string>("All");
 

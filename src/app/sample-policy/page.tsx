@@ -1,9 +1,9 @@
 import React from "react";
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowRight, CheckCircle2, Clock, Layers } from "lucide-react";
+import { CheckCircle2, Clock, Layers } from "lucide-react";
 import { siteConfig } from "@/data/site";
 import { OrderReviewLinks } from "@/components/OrderReviewLinks";
+import { ProductRangeGuideLinks } from "@/components/ProductRangeGuideLinks";
 
 export const metadata: Metadata = {
   title: "Sample Policy | Development & Approval Steps",
@@ -147,20 +147,9 @@ export default function SamplePolicyPage() {
         </div>
       </section>
 
-      <OrderReviewLinks currentPath="/sample-policy" compact />
+      <ProductRangeGuideLinks />
 
-      <div className="flex flex-wrap items-center justify-between gap-4 border-t border-border-subtle pt-8">
-        <p className="text-sm text-muted">
-          Ready to kick off sample development with our technician team?
-        </p>
-        <Link
-          href="/contact"
-          className="inline-flex items-center gap-2 rounded-sm bg-foreground px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.12em] text-background hover:bg-accent"
-        >
-          Submit Sample Inquiry
-          <ArrowRight className="h-4 w-4" />
-        </Link>
-      </div>
+      <OrderReviewLinks currentPath="/sample-policy" compact />
     </div>
   );
 }

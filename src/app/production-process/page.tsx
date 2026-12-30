@@ -1,9 +1,8 @@
 import React from "react";
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import { siteConfig, productionStages } from "@/data/site";
 import { OrderReviewLinks } from "@/components/OrderReviewLinks";
+import { ProductRangeGuideLinks } from "@/components/ProductRangeGuideLinks";
 
 export const metadata: Metadata = {
   title: "Production Process | Knitting-to-Shipment Workflow",
@@ -117,20 +116,9 @@ export default function ProductionProcessPage() {
         </div>
       </section>
 
-      <OrderReviewLinks currentPath="/production-process" compact />
+      <ProductRangeGuideLinks />
 
-      <div className="flex flex-wrap items-center justify-between gap-4 border-t border-border-subtle pt-8">
-        <p className="text-sm text-muted">
-          Want to book production capacity for your upcoming season?
-        </p>
-        <Link
-          href="/contact"
-          className="inline-flex items-center gap-2 rounded-sm bg-foreground px-6 py-3.5 text-xs font-semibold uppercase tracking-[0.12em] text-background hover:bg-accent"
-        >
-          Request a Quote
-          <ArrowRight className="h-4 w-4" />
-        </Link>
-      </div>
+      <OrderReviewLinks currentPath="/production-process" compact />
     </div>
   );
 }

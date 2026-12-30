@@ -9,6 +9,7 @@ import {
   certifications,
 } from "@/data/site";
 import { OrderReviewLinks } from "@/components/OrderReviewLinks";
+import { ProductRangeGuideLinks } from "@/components/ProductRangeGuideLinks";
 
 export const metadata: Metadata = {
   title: "Quality Control Process | AQL 1.5 & Product Safety",
@@ -145,6 +146,8 @@ export default function QualityControlPage() {
           ))}
         </div>
       </section>
+
+      <ProductRangeGuideLinks />
 
       <OrderReviewLinks currentPath="/quality-control" compact />
 
