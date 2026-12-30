@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { siteConfig, productionStages } from "@/data/site";
 import { OrderReviewLinks } from "@/components/OrderReviewLinks";
 import { ProductRangeGuideLinks } from "@/components/ProductRangeGuideLinks";
+import { RelatedGuidesBar } from "@/components/RelatedGuidesBar";
 
 export const metadata: Metadata = {
   title: "Production Process | Knitting-to-Shipment Workflow",
@@ -119,6 +120,7 @@ export default function ProductionProcessPage() {
       <ProductRangeGuideLinks />
 
       <OrderReviewLinks currentPath="/production-process" compact />
+      <RelatedGuidesBar currentPath="/production-process" />
     </div>
   );
 }

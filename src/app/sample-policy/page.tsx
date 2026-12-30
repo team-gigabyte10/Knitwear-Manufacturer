@@ -4,6 +4,7 @@ import { CheckCircle2, Clock, Layers } from "lucide-react";
 import { siteConfig } from "@/data/site";
 import { OrderReviewLinks } from "@/components/OrderReviewLinks";
 import { ProductRangeGuideLinks } from "@/components/ProductRangeGuideLinks";
+import { RelatedGuidesBar } from "@/components/RelatedGuidesBar";
 
 export const metadata: Metadata = {
   title: "Sample Policy | Development & Approval Steps",
@@ -150,6 +151,7 @@ export default function SamplePolicyPage() {
       <ProductRangeGuideLinks />
 
       <OrderReviewLinks currentPath="/sample-policy" compact />
+      <RelatedGuidesBar currentPath="/sample-policy" />
     </div>
   );
 }

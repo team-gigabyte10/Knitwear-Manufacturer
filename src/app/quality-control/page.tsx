@@ -10,6 +10,7 @@ import {
 } from "@/data/site";
 import { OrderReviewLinks } from "@/components/OrderReviewLinks";
 import { ProductRangeGuideLinks } from "@/components/ProductRangeGuideLinks";
+import { RelatedGuidesBar } from "@/components/RelatedGuidesBar";
 
 export const metadata: Metadata = {
   title: "Quality Control Process | AQL 1.5 & Product Safety",
@@ -150,6 +151,7 @@ export default function QualityControlPage() {
       <ProductRangeGuideLinks />
 
       <OrderReviewLinks currentPath="/quality-control" compact />
+      <RelatedGuidesBar currentPath="/quality-control" />
 
       <div className="flex flex-wrap items-center justify-between gap-4 border-t border-border-subtle pt-8">
         <p className="text-sm text-muted">

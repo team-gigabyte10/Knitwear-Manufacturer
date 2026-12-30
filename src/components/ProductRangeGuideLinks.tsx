@@ -4,29 +4,29 @@ import { ArrowRight } from "lucide-react";
 
 const productRanges = [
   {
-    label: "Women's Sweaters",
+    label: "Women's sweater manufacturing",
     meta: "5G–14G",
-    href: "/products?category=sweaters&gender=Women",
+    href: "/womens-sweater-manufacturer",
   },
   {
-    label: "Men's Knitwear",
+    label: "Men's knitwear manufacturing",
     meta: "5G–14G",
-    href: "/products?category=sweaters&gender=Men",
+    href: "/mens-knitwear-manufacturer",
   },
   {
-    label: "Custom Cardigans",
+    label: "Custom cardigan manufacturing",
     meta: "5G–14G",
-    href: "/products?category=cardigans",
+    href: "/cardigan-manufacturer",
   },
   {
-    label: "Knit Dresses",
-    meta: "12G–16G",
-    href: "/products?category=dresses",
-  },
-  {
-    label: "Hats & Scarves",
+    label: "Custom beanie manufacturing",
     meta: "5G–12G",
-    href: "/products?category=accessories",
+    href: "/custom-beanie-manufacturer",
+  },
+  {
+    label: "Knitted hat and scarf manufacturing",
+    meta: "5G–12G",
+    href: "/knitwear-accessories-manufacturer",
   },
 ];
 
@@ -46,18 +46,18 @@ export function ProductRangeGuideLinks() {
         </p>
       </div>
 
-      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-5">
+      <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
         {productRanges.map((item) => (
           <Link
             key={item.label}
             href={item.href}
-            className="group flex items-center justify-between gap-2 rounded-sm border border-border bg-background px-4 py-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-foreground hover:bg-foreground hover:text-background"
+            className="group flex items-center justify-between gap-3 rounded-sm border border-border bg-background px-4 py-3.5 transition-all duration-200 hover:-translate-y-0.5 hover:border-foreground hover:bg-foreground hover:text-background"
           >
             <div className="min-w-0">
-              <p className="truncate font-display text-sm font-semibold">
+              <p className="font-display text-sm font-semibold leading-snug">
                 {item.label}
               </p>
-              <p className="text-[10px] font-medium uppercase tracking-wider text-accent group-hover:text-background/70">
+              <p className="mt-0.5 text-[10px] font-medium uppercase tracking-wider text-accent group-hover:text-background/70">
                 {item.meta}
               </p>
             </div>
